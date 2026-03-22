@@ -1,0 +1,39 @@
+claude:
+  api_key: "${CLAUDE_API_KEY}"
+  model: "claude-3-5-sonnet-20241022"
+  max_tokens: 4096
+
+notion:
+  api_key: "${NOTION_API_KEY}"
+  database_id: "${NOTION_DATABASE_ID}"
+
+crawlers:
+  zhihu:
+    enabled: true
+    limit: 10
+  weibo:
+    enabled: true
+    limit: 10
+  xiaohongshu:
+    enabled: true
+    limit: 10
+  douyin:
+    enabled: true
+    limit: 10
+  wechat:
+    enabled: true
+    limit: 10
+  toutiao:
+    enabled: true
+    limit: 10
+
+creation:
+  reference_count: 3
+  generate_count: 2
+
+publishing:
+  require_review: true
+  platforms:
+    file:
+      enabled: true
+      output_dir: "data/generated"
