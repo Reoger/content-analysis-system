@@ -1,184 +1,181 @@
-# Multi-Platform Content Analysis & Automation System
+# 多平台内容分析与自动化系统
 
-An automated pipeline system for content analysis and generation that crawls hot content from Chinese social platforms, analyzes viral factors using Claude AI, stores results in Notion, and generates derivative content.
+一个基于 AI 的内容分析、学习和自动化生成系统，支持从多个中文内容平台爬取热点内容，使用深度学习分析成功因素，并基于分析结果生成高质量衍生内容。
 
-## Features
+## 🎯 项目功能
 
-- 🔍 **Multi-Platform Crawling**: Supports Zhihu, Weibo, Xiaohongshu, Douyin, WeChat, and Toutiao
-- 🧠 **AI-Powered Analysis**: Uses Claude to analyze viral factors and success patterns
-- 💾 **Knowledge Base**: Stores structured analysis in Notion
-- ✨ **Content Generation**: Generates derivative content based on successful patterns
-- 👀 **Review Workflow**: Interactive CLI for content approval
-- 📄 **File Export**: Exports content to Markdown and JSON formats
+### 核心功能
+1. **多平台内容爬取**：从微博、知乎、小红书、抖音、微信公众号、今日头条等平台爬取热点内容
+2. **AI 智能分析**：使用 ZhipuAI (智谱AI) 分析内容的成功因素（标题结构、情感价值、传播因素等）
+3. **知识库管理**：将分析结果结构化存储到 Notion 数据库，方便查询和学习
+4. **内容生成**：基于成功模式自动生成高质量的衍生内容
+5. **多格式导出**：支持导出为 Markdown、JSON 等多种格式
 
-## Quick Start
+### 分析维度
+- **标题分析**：结构、关键词、情感倾向
+- **内容结构**：段落组织、论证逻辑
+- **情感价值**：触发的情感类型（共鸣、好奇、实用等）
+- **传播因素**：社交货币、分享性、话题性
+- **目标受众**：人群特征、需求分析
+- **成功评分**：1-10 分的传播潜力预测
 
-### 1. Installation
+## 🚀 快速开始
+
+### 环境要求
+- Python 3.9+
+- ZhipuAI API Key ([获取地址](https://bigmodel.cn/usercenter/proj-mgmt/apikeys))
+- Notion API Key 和 Database ID
+
+### 安装依赖
 
 ```bash
-# Install dependencies
 pip install -r requirements.txt
-
-# Copy environment template
-cp .env.example .env
-
-# Edit .env and add your API keys
-# CLAUDE_API_KEY=your_key_here
-# NOTION_API_KEY=your_key_here
-# NOTION_DATABASE_ID=your_id_here
 ```
 
-### 2. Create Notion Database
+### 配置环境变量
 
-Create a Notion database with the following properties:
-
-- **Title** (title)
-- **Platform** (select)
-- **URL** (url)
-- **Title Analysis** (text)
-- **Content Structure** (text)
-- **Emotional Value** (multi_select)
-- **Tags** (multi_select)
-- **Success Score** (number)
-- **Target Audience** (text)
-- **Collected At** (date)
-
-### 3. Run the Pipeline
+编辑 `.env` 文件：
 
 ```bash
-# Run complete pipeline
-python main.py --full-pipeline
-
-# Crawl only
-python main.py --crawl-only --platforms zhihu weibo --limit 5
-
-# Analyze only
-python main.py --analyze-only --platforms zhihu
-
-# Generate only (uses Notion data)
-python main.py --generate-only
+AI_PROVIDER=zhipuai
+ZHIPUAI_API_KEY=your_zhipuai_api_key_here
+NOTION_API_KEY=your_notion_api_key_here
+NOTION_DATABASE_ID=your_notion_database_id_here
 ```
 
-## Project Structure
+### Notion 数据库设置
 
-```
-src/
-├── crawlers/       # Platform crawlers
-│   ├── base.py
-│   ├── zhihu.py
-│   ├── weibo.py
-│   └── ...
-├── analyzers/      # Content analysis
-│   ├── claude_client.py
-│   └── content_analyzer.py
-├── knowledge/      # Notion integration
-│   └── notion_client.py
-├── creators/       # Content generation
-│   └── content_creator.py
-├── publishers/     # Publishing & review
-│   ├── review.py
-│   ├── publisher.py
-│   └── file_publisher.py
-└── utils/          # Config & logging
-    ├── config.py
-    └── logger.py
-config/             # YAML configs
-logs/               # Log files
-data/               # Sample data & exports
-main.py             # CLI entry point
-```
+1. 在 Notion 中创建一个新的 Table 数据库
+2. 添加 Integration 连接
+3. 添加必需的属性（详见 [docs/NOTION_SETUP.md](docs/NOTION_SETUP.md)）
 
-## Configuration
-
-Edit `config/config.yaml` to customize:
-
-- **Claude API settings**: model, max tokens
-- **Notion integration**: database ID
-- **Crawler settings**: enabled platforms, limits
-- **Creation settings**: reference count, generation count
-- **Publishing settings**: review requirement, output directory
-
-## Pipeline Stages
-
-1. **Crawl**: Fetch hot content from platforms
-2. **Deduplicate**: Remove duplicate articles
-3. **Analyze**: Use Claude to analyze viral factors
-4. **Store**: Save analyses to Notion
-5. **Generate**: Create new content from patterns
-6. **Review**: Interactive approval workflow
-7. **Publish**: Export to files (or platforms)
-
-## Supported Platforms
-
-| Platform | Status | Notes |
-|----------|--------|-------|
-| Zhihu | ✅ Working | Public API |
-| Weibo | ✅ Working | Public API |
-| Xiaohongshu | ⚠️ Limited | Needs API reverse engineering |
-| Douyin | ⚠️ Limited | Needs API reverse engineering |
-| WeChat | ⚠️ Limited | Needs HTML parsing |
-| Toutiao | ⚠️ Limited | Needs HTML parsing |
-
-## Usage Examples
+### 运行系统
 
 ```bash
-# Full pipeline with all enabled platforms
-python main.py --full-pipeline
+# 运行完整流程
+python3 main.py --full-pipeline
 
-# Crawl specific platforms
-python main.py --crawl-only --platforms zhihu weibo
+# 只爬取内容
+python3 main.py --crawl-only
 
-# Generate without review
-python main.py --full-pipeline --no-review
+# 只分析内容
+python3 main.py --analyze-only
 
-# Skip publishing
-python main.py --full-pipeline --skip-publish
+# 只生成内容
+python3 main.py --generate-only
 ```
 
-## Output
+## 📁 项目结构
 
-Generated content is exported to `data/generated/` in both Markdown and JSON formats:
+```
+.
+├── main.py                    # 主入口文件
+├── config/                    # 配置文件
+│   ├── config.yaml           # 系统配置
+│   └── prompts.yaml          # AI 提示词模板
+├── src/                      # 源代码
+│   ├── analyzers/           # AI 分析模块
+│   ├── crawlers/            # 爬虫模块
+│   ├── knowledge/           # 知识库模块
+│   ├── creators/            # 内容生成模块
+│   ├── publishers/          # 发布模块
+│   └── utils/               # 工具模块
+├── tools/                   # 诊断和工具脚本
+├── tests/                   # 测试文件
+├── docs/                    # 文档
+├── data/                    # 数据目录
+│   ├── crawled/            # 爬取的原始数据
+│   └── generated/          # 生成的内容
+└── logs/                    # 日志文件
+```
 
-- `timestamp_title.md` - Human-readable article
-- `timestamp_title.json` - Machine-readable data
+## 🛠️ 技术栈
 
-## Logging
+- **Python 3.9+**
+- **AI 模型**：ZhipuAI (glm-4-flash)
+- **数据存储**：Notion API
+- **爬虫**：requests, beautifulsoup4
+- **日志**：loguru
+- **配置管理**：pyyaml, python-dotenv
 
-Logs are stored in `logs/`:
-- `app.log` - All logs (rotated daily)
-- `errors.log` - Errors only (kept 30 days)
+## 📊 支持的平台
 
-## MVP Status
+| 平台 | 状态 | 说明 |
+|------|------|------|
+| 微博 | ✅ 可用 | 公开 API |
+| 知乎 | ⚠️ 需认证 | 需要登录认证 |
+| 小红书 | ⚠️ 有限 | 需要 API 逆向工程 |
+| 抖音 | ⚠️ 有限 | 需要 API 逆向工程 |
+| 微信 | ⚠️ 有限 | 需要 HTML 解析 |
+| 今日头条 | ⚠️ 有限 | 需要 HTML 解析 |
 
-✅ **Implemented**:
-- Multi-platform crawling (Zhihu, Weibo working)
-- Claude AI content analysis
-- Notion knowledge base integration
-- Content generation from patterns
-- Interactive review workflow
-- File export (Markdown, JSON)
-- Complete CLI with all modes
+## 📈 数据流程
 
-⚠️ **Limited**:
-- Some platforms need API reverse engineering
-- File export only (platform APIs not yet implemented)
+```
+1. 爬取 (Crawlers)
+   ↓
+2. 分析 (AI Analyzers)
+   ↓
+3. 存储 (Notion Knowledge Base)
+   ↓
+4. 生成 (Content Creators)
+   ↓
+5. 审核 (Review)
+   ↓
+6. 发布/导出 (Publishers)
+```
 
-🚧 **Future Enhancements**:
-- Platform API publishers
-- Scheduling/automation
-- Advanced deduplication
-- Visualization dashboard
+## 🔧 故障排除
 
-## Troubleshooting
+### Notion 连接问题
 
-**Import errors**: Install dependencies with `pip install -r requirements.txt`
+```bash
+# 运行诊断工具
+python3 tools/diagnose_notion.py
+```
 
-**API errors**: Check your API keys in `.env`
+### ZhipuAI API 问题
 
-**Notion errors**: Verify database ID and property names match schema
+```bash
+# 测试 API 连接
+python3 tests/test_zhipuai_api.py
+```
 
-**Empty crawlers**: Some platforms need additional implementation
+### 常见问题
 
-## License
+1. **Notion API 看不到属性**
+   - 确保数据库类型是 Table
+   - 确保 Integration 已添加连接
+   - 等待 2-3 分钟让 API 更新
 
-MIT License - See LICENSE file for details
+2. **爬虫无法工作**
+   - 某些平台需要登录认证
+   - 检查网络连接
+   - 查看日志文件了解详情
+
+## 📝 开发计划
+
+- [ ] 完善所有平台的爬虫
+- [ ] 添加更多 AI 模型支持
+- [ ] 实现定时任务自动运行
+- [ ] 添加数据可视化功能
+- [ ] 支持更多发布平台
+- [ ] Web 界面
+
+## 🤝 贡献
+
+欢迎提交 Issue 和 Pull Request！
+
+## 📄 许可证
+
+MIT License
+
+## 🙏 致谢
+
+- ZhipuAI (智谱AI) - 提供强大的中文 AI 分析能力
+- Notion - 提供优雅的知识管理平台
+- 所有开源贡献者
+
+---
+
+**注意**：本系统仅供学习和研究使用，请遵守各平台的服务条款和 robots.txt 规定。

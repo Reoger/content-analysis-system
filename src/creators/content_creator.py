@@ -1,7 +1,7 @@
 """Content creator for generating derivative content."""
 import json
 from typing import List, Dict, Any
-from ..analyzers.claude_client import ClaudeClient
+from ..analyzers.ai_factory import create_ai_client
 from ..analyzers.content_analyzer import ContentAnalyzer
 from ..knowledge.notion_client import NotionKnowledgeBase
 from ..utils.config import Config
@@ -28,7 +28,7 @@ class ContentCreator:
         self.config = config or Config()
         self.notion = notion_client or NotionKnowledgeBase(self.config)
         self.analyzer = analyzer or ContentAnalyzer(self.config)
-        self.claude = ClaudeClient(self.config)
+        self.ai_client = create_ai_client(self.config)
 
         self.reference_count = config.get('creation.reference_count', 3) if config else 3
         self.generate_count = config.get('creation.generate_count', 2) if config else 2
@@ -78,7 +78,7 @@ class ContentCreator:
             try:
                 logger.info(f"Generating article {i + 1}/{generate_count}")
 
-                result = self.claude.generate_content(
+                result = self.ai_client.generate_content(
                     analysis_summary=analysis_summary,
                     reference_count=len(references)
                 )
@@ -137,7 +137,7 @@ class ContentCreator:
             try:
                 logger.info(f"Generating article {i + 1}/{generate_count}")
 
-                result = self.claude.generate_content(
+                result = self.ai_client.generate_content(
                     analysis_summary=analysis_summary,
                     reference_count=len(top_analyses)
                 )

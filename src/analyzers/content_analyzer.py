@@ -2,13 +2,13 @@
 from typing import List, Dict, Any
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
-from .claude_client import ClaudeClient
+from .ai_factory import create_ai_client
 from ..utils.config import Config
 from ..utils.logger import logger
 
 
 class ContentAnalyzer:
-    """Orchestrates content analysis using Claude AI."""
+    """Orchestrates content analysis using AI (Claude or ZhipuAI)."""
 
     def __init__(self, config: Config = None):
         """
@@ -18,7 +18,7 @@ class ContentAnalyzer:
             config: Configuration object
         """
         self.config = config or Config()
-        self.claude = ClaudeClient(self.config)
+        self.ai_client = create_ai_client(self.config)
         logger.info("Content analyzer initialized")
 
     def analyze_articles(
@@ -79,7 +79,7 @@ class ContentAnalyzer:
             Analysis result with article metadata
         """
         try:
-            analysis = self.claude.analyze_content(
+            analysis = self.ai_client.analyze_content(
                 content=article.get('content', ''),
                 title=article.get('title', ''),
                 platform=article.get('platform', ''),

@@ -40,8 +40,25 @@ logs/*.log
 logs/*.zip
 
 # Data
+data/crawled/*
 data/generated/*
+!data/crawled/.gitkeep
 !data/generated/.gitkeep
+
+# Temporary files
+*.tmp
+*.bak
+*.cache
+
+# Test outputs
+tests/output/
+.pytest_cache/
+
+# Coverage
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
 
 # OS
 .DS_Store

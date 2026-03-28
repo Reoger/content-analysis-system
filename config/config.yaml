@@ -1,7 +1,15 @@
+# AI Provider: claude, zhipuai
+ai_provider: "zhipuai"
+
 claude:
   api_key: "${CLAUDE_API_KEY}"
   model: "claude-3-5-sonnet-20241022"
   max_tokens: 4096
+
+zhipuai:
+  api_key: "${ZHIPUAI_API_KEY}"
+  model: "glm-4-flash"  # 可选: glm-4, glm-4-flash, glm-4-plus
+  temperature: 0.7
 
 notion:
   api_key: "${NOTION_API_KEY}"
